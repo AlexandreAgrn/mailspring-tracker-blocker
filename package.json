@@ -1,0 +1,30 @@
+{
+  "name": "tracker-blocker",
+  "title": "Tracker Blocker",
+  "version": "0.1.0",
+  "description": "Blocks tracking pixels in received mail and names who was tracking you, while other images keep loading.",
+  "main": "./lib/main",
+  "license": "GPL-3.0",
+  "author": "Alexandre Augrain",
+  "repository": "https://github.com/AlexandreAgrn/mailspring-tracker-blocker",
+  "engines": {
+    "mailspring": ">=2.0.0"
+  },
+  "windowTypes": {
+    "default": true,
+    "composer": true,
+    "thread-popout": true
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "tsc -p . && node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/react": "^17.0.0",
+    "jsdom": "^26.0.0",
+    "react": "^17.0.2",
+    "react-dom": "^17.0.2",
+    "typescript": "^5.9.0"
+  }
+}

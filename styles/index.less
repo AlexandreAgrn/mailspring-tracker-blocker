@@ -1,0 +1,82 @@
+@import 'ui-variables';
+
+// Line above the body of a message.
+.tracker-blocker-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 8px 0 10px;
+  padding: 5px 10px;
+  font-size: 0.9em;
+  color: @text-color-subtle;
+  border: 1px solid color-mix(in srgb, @component-active-color 25%, transparent);
+  border-radius: @border-radius-base * 2;
+  background: color-mix(in srgb, @component-active-color 6%, transparent);
+
+  .tracker-blocker-icon {
+    flex-shrink: 0;
+    color: @component-active-color;
+  }
+  &.is-allowed .tracker-blocker-icon {
+    color: @text-color-subtle;
+  }
+  .tracker-blocker-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    strong {
+      color: @text-color;
+      font-weight: 600;
+    }
+  }
+  a {
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .tracker-blocker-details {
+    flex: 1 0 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 4px 0 2px 24px;
+
+    ul {
+      margin: 0 0 6px;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+      line-height: 1.6;
+      span {
+        color: @text-color;
+      }
+      code {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: @text-color-subtle;
+        background: none;
+      }
+    }
+    .tracker-blocker-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 16px;
+      a {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+  }
+}
+
+.container-tracker-blocker {
+  width: 100%;
+  min-width: 430px;
+  max-width: 800px;
+}
