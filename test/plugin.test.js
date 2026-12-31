@@ -100,6 +100,17 @@ test('trackers quoted in a reply are removed', () => {
   assert.strictEqual(draft.body, '<br><blockquote>Hi</blockquote>');
 });
 
+test('links are cleaned by default, but not in quoted messages', () => {
+  const link = '<a href="https://a.example/x?id=3&amp;utm_source=n">x</a>';
+  const clean = '<a href="https://a.example/x?id=3">x</a>';
+  assert.strictEqual(filtered({ ...message(), body: link }), clean);
+  const draft = { body: `<blockquote>${link}${PIXEL}</blockquote>` };
+  registered.composer[0].prepareNewDraft({ draft });
+  assert.strictEqual(draft.body, `<blockquote>${link}</blockquote>`);
+  config['tracker-blocker.cleanLinks'] = false;
+  assert.strictEqual(filtered({ ...message('m2'), body: link }), link);
+});
+
 test('odd values in config.json are ignored', () => {
   config['tracker-blocker.allowedSenders'] = 'everyone';
   config['tracker-blocker.heuristics'] = 'yes';

@@ -22,7 +22,7 @@
 - **Names them:** a line above the message says how many were blocked and whose they were.
 - **Covers your replies:** trackers in the message you quote are removed too, so they are not loaded again, by you or by the next reader.
 - **Leaves you in control:** allow trackers for one message, or for a sender.
-- **Cleans links (off by default):** removes `utm_*`, `mc_eid` and similar parameters. Unsubscribe links and signed links are left alone, and redirects are not unwrapped.
+- **Cleans links:** removes `utm_*`, `mc_eid` and similar parameters from the links of the messages you read. Unsubscribe links and signed links are left alone, and redirects are not unwrapped. A switch turns it off.
 
 ### Mailspring's own read receipts
 

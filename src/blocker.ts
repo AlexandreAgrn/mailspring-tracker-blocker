@@ -29,7 +29,7 @@ export function listInfo() {
   };
 }
 
-function run(html: string): Analysis {
+function run(html: string, { cleanLinks }: { cleanLinks: boolean }): Analysis {
   rules = rules || new RuleSet(LIST);
   parser = parser || new DOMParser();
   return analyze(html, {
@@ -37,7 +37,7 @@ function run(html: string): Analysis {
     parse: (source) => parser.parseFromString(source, 'text/html'),
     heuristics: setting('heuristics'),
     blockMailspringReceipts: setting('blockMailspringReceipts'),
-    cleanLinks: setting('cleanLinks'),
+    cleanLinks,
   });
 }
 
@@ -67,16 +67,19 @@ export function filterMessage(message: any) {
     if (reports.has(message.id)) remember(message.id, { blocked: [], allowed: null });
     return;
   }
-  const result = run(message.body);
+  const result = run(message.body, { cleanLinks: setting('cleanLinks') });
   const allowed = allowance(message);
   if (!allowed) message.body = result.html;
   remember(message.id, { blocked: result.blocked, allowed });
 }
 
-/** Removes the trackers from the message quoted in a reply or a forward. */
+/**
+ * Removes the trackers from the message quoted in a reply or a forward. Its links are left as they
+ * were received: they are someone else's words, passed on to other people.
+ */
 export function filterDraft(draft: any) {
   if (!setting('enabled') || typeof draft.body !== 'string') return;
-  const result = run(draft.body);
+  const result = run(draft.body, { cleanLinks: false });
   if (result.blocked.length) draft.body = result.html;
 }
 

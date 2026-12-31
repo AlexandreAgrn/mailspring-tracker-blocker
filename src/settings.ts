@@ -11,7 +11,7 @@ export const DEFAULTS = {
   // Mailspring's own read receipts are part of Mailspring Pro: exempt unless asked otherwise.
   blockMailspringReceipts: false,
   // Removes utm_* and similar parameters from links.
-  cleanLinks: false,
+  cleanLinks: true,
   // Lowercase addresses whose trackers are allowed.
   allowedSenders: [] as string[],
 };
