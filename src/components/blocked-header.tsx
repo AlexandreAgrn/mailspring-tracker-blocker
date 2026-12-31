@@ -7,7 +7,7 @@ import {
   reportFor,
   senderOf,
 } from '../blocker';
-import { summarize } from '../detector';
+import { groupByHost, summarize } from '../detector';
 import { setting, t } from '../settings';
 import { ShieldIcon } from './icon';
 
@@ -64,9 +64,9 @@ export default function BlockedHeader({ message }: { message: any }) {
       {open && (
         <div className="tracker-blocker-details">
           <ul>
-            {report.blocked.map(({ vendor, host }, i) => (
-              <li key={i}>
-                <span>{vendor || t('unknownName')}</span> <code>{host}</code>
+            {groupByHost(report.blocked).map(({ vendor, host, count: times }) => (
+              <li key={`${vendor} ${host}`}>
+                <span>{vendor || t('unknownName')}</span> <code>{times > 1 ? `${host} (${times})` : host}</code>
               </li>
             ))}
           </ul>

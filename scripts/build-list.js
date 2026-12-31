@@ -50,6 +50,13 @@ if (vendors.Mailspring) {
   delete vendors.Mailspring;
 }
 
+// Seen in real mail and missing from the list.
+const ADDITIONS = { Substack: ['eotrx.substackcdn.com'] };
+for (const [name, rules] of Object.entries(ADDITIONS)) {
+  const known = vendors[name] || [];
+  vendors[name] = known.concat(rules.filter((rule) => !known.includes(rule)));
+}
+
 // Names people know the services by.
 const DISPLAY_NAMES = { Intuit: 'Mailchimp', Sendinblue: 'Brevo', 'Infusion Software': 'Keap' };
 for (const [name, shown] of Object.entries(DISPLAY_NAMES)) {

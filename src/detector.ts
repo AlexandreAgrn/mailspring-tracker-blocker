@@ -234,6 +234,18 @@ export function analyze(html: string, options: AnalysisOptions): Analysis {
   return { html: doc.body.innerHTML, blocked, cleanedLinks };
 }
 
+/** One line per service and domain, with the number of trackers it had. */
+export function groupByHost(blocked: BlockedTracker[]): (BlockedTracker & { count: number })[] {
+  const groups = new Map<string, BlockedTracker & { count: number }>();
+  for (const tracker of blocked) {
+    const key = `${tracker.vendor}\n${tracker.host}`;
+    const group = groups.get(key);
+    if (group) group.count += 1;
+    else groups.set(key, { ...tracker, count: 1 });
+  }
+  return Array.from(groups.values());
+}
+
 /** Trackers grouped for display: named vendors in order of appearance, then the unknown ones. */
 export function summarize(blocked: BlockedTracker[]): { vendors: string[]; unknown: number } {
   const vendors: string[] = [];

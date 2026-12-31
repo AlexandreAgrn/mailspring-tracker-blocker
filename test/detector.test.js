@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { JSDOM } = require('jsdom');
-const { analyze, appearance, summarize } = require('../lib/detector');
+const { analyze, appearance, groupByHost, summarize } = require('../lib/detector');
 const { RuleSet, compileRule } = require('../lib/rules');
 const { cleanLink } = require('../lib/links');
 
@@ -58,6 +58,33 @@ test('known trackers are blocked and named', () => {
   }
 });
 
+test('a service is named only when the address proves it', () => {
+  const tiny = (url) => vendors(`<img src="${url}" width="1" height="1">`)[0];
+  // Seen in a Substack newsletter, first reported as Epsilon.
+  assert.strictEqual(tiny('https://eotrx.substackcdn.com/o/abc123/def456'), 'Substack');
+  assert.strictEqual(tiny('https://eotrx.substackcdn.com/open?token=abc'), 'Substack');
+  assert.strictEqual(tiny('https://mail.shop.example/o/abc123/def456'), null);
+  assert.strictEqual(tiny('https://mail.shop.example/t/abc/def'), null);
+  // Distinctive path, on the sender's own domain.
+  assert.strictEqual(tiny('https://links.shop.example/wf/open?upn=abc'), 'SendGrid');
+});
+
+test('every shared path is still in the list', () => {
+  const all = new Set(Object.values(list.vendors).flat());
+  const source = require('fs').readFileSync(require.resolve('../lib/rules'), 'utf8');
+  const shared = eval(/SHARED_PATHS = new Set\((\[[\s\S]*?\])\)/.exec(source)[1]);
+  assert.ok(shared.length > 20);
+  for (const rule of shared) assert.ok(all.has(rule), rule);
+});
+
+test('trackers of the same domain share a line', () => {
+  const b = (vendor, host) => ({ vendor, host });
+  assert.deepStrictEqual(groupByHost([b('A', 'x'), b('A', 'x'), b(null, 'x')]), [
+    { vendor: 'A', host: 'x', count: 2 },
+    { vendor: null, host: 'x', count: 1 },
+  ]);
+});
+
 test('a proxied tracker is still recognized', () => {
   const url = 'https://proxy.example/?u=https%3A%2F%2Fsubstack.com%2Fo%2Fabc.gif';
   assert.deepStrictEqual(vendors(`<img src="${url}" width="600">`), ['Substack']);
@@ -101,7 +128,7 @@ test('the heuristics can be turned off, known trackers stay blocked', () => {
   ]);
   assert.deepStrictEqual(
     vendors('<img src="https://mail.shop.example/open.gif" width="1" height="1">', off),
-    ['Zoho']
+    [null]
   );
 });
 

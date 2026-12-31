@@ -16,10 +16,10 @@
 
 ## ✨ What it does
 
-- **Blocks known trackers:** 467 rules for 319 services, from the [MailTrackerBlocker](https://github.com/apparition47/MailTrackerBlocker) list.
+- **Blocks known trackers:** 468 rules for 319 services, from the [MailTrackerBlocker](https://github.com/apparition47/MailTrackerBlocker) list.
 - **Blocks unknown ones:** invisible images, 2 pixels or less, or hidden.
 - **Looks everywhere an image can hide:** `img`, `srcset`, `picture`, backgrounds, style sheets.
-- **Names them:** a line above the message says how many were blocked and whose they were.
+- **Names them:** a line above the message says how many were blocked and whose they were. A service is only named when the address proves it; the others are counted as unknown, with their domain.
 - **Covers your replies:** trackers in the message you quote are removed too, so they are not loaded again, by you or by the next reader.
 - **Leaves you in control:** allow trackers for one message, or for a sender.
 - **Cleans links:** removes `utm_*`, `mc_eid` and similar parameters from the links of the messages you read. Unsubscribe links and signed links are left alone, and redirects are not unwrapped. A switch turns it off.
