@@ -72,6 +72,14 @@ Everything happens on your computer. The list comes with the plugin and is updat
 - A full-size picture with an address unique to you can also tell that you opened the message. It cannot be told apart from an ordinary picture. To block everything, turn off automatic image loading in Mailspring's preferences.
 - Clicking a tracked link still tells the sender that you clicked.
 
+## 🎨 Companion theme: Brume
+
+<p align="center">
+  <a href="https://github.com/AlexandreAgrn/mailspring-theme-brume"><img src="https://raw.githubusercontent.com/AlexandreAgrn/mailspring-theme-brume/main/screenshots/brume.png" alt="Brume for Mailspring: navigation rail, thread list and a conversation" width="80%"></a>
+</p>
+
+[Brume](https://github.com/AlexandreAgrn/mailspring-theme-brume) is a light, pastel theme for Mailspring, in two variants, ready for Mailspring 2. Tracker Blocker is fully compatible: the line above the message takes Brume's accent color, as in the picture above.
+
 ## 🛠️ Development
 
 ```sh
